@@ -1,22 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import './ClientDashboard.css'
+import './StylistDashboard.css'
 
-function ClientDashboard() {
-    const navigate = useNavigate();
-
-    //clears the stored credentials and sends the user back to the login page
-    function logout() {
-        localStorage.removeItem('authToken');
-        localStorage.removeItem('userRole');
-        sessionStorage.removeItem('authToken');
-        sessionStorage.removeItem('userRole');
-        navigate('/', { replace: true });
-    }
-
+function StylistDashboard() {
     return(
     <body>
-
+        <Navbar />
         <header>
             <strong>Stanley Valdez Salon</strong>
 
@@ -24,13 +13,12 @@ function ClientDashboard() {
                 <a href="#" className="active">Overview</a>
                 <a href="#">Appointments</a>
                 <a href="#">Gallery</a>
-                <a href="#">Stylists</a>
+                <a href="#">Clients</a>
             </nav>
 
             <div>
                 <span>User Name</span>
                 <a href="#" className="btn-light">Settings</a>
-                <a href="#" className="btn-primary">Book Appointment</a>
                 <button id="logoutBtn" className="btn-light" onClick={logout}>Logout</button>
             </div>
         </header>
@@ -41,7 +29,7 @@ function ClientDashboard() {
             {/* L Col */}
             <div>
 
-                <h1>Welcome back, Client</h1>
+                <h1>Welcome back, Stylist</h1>
                 <p>View details, manage appointments, or adjust your preferences.</p>
 
                 {/* Appointment card */}
@@ -59,11 +47,9 @@ function ClientDashboard() {
                     </div>
 
                     <div className="appointment-stylist">
-                        <div>
-                            <p>Stylist Name</p>
-                            <p>Stylist Title</p>
-                        </div>
-                        <p>Location</p>
+                        <p>Client Name</p>
+                        <p>Client Contact</p>
+                        <p>Client Preferences</p>
                     </div>
 
                     <div>
@@ -82,7 +68,7 @@ function ClientDashboard() {
                             <tr>
                                 <th>Date &amp; Time</th>
                                 <th>Services</th>
-                                <th>Stylist</th>
+                                <th>Client</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -90,19 +76,19 @@ function ClientDashboard() {
                             <tr>
                                 <td>Date</td>
                                 <td>Service</td>
-                                <td>Stylist</td>
+                                <td>Client</td>
                                 <td><a href="#">Rebook</a></td>
                             </tr>
                             <tr>
                                 <td>Date</td>
                                 <td>Service</td>
-                                <td>Stylist</td>
+                                <td>Client</td>
                                 <td><a href="#">Rebook</a></td>
                             </tr>
                             <tr>
                                 <td>Date</td>
                                 <td>Services</td>
-                                <td>Stylist</td>
+                                <td>Client</td>
                                 <td><a href="#">Rebook</a></td>
                             </tr>
                         </tbody>
@@ -110,52 +96,6 @@ function ClientDashboard() {
                 </section>
 
             </div>
-
-            {/* R Col */}
-            <aside>
-
-                {/* I dont know what to put on these lowkey im just following the figma */}
-                {/* Stylist profile? */}
-                <section>
-                    <h2>Stylist Profile</h2>
-                    <p>Preferred Stylists</p>
-
-                    <div className="card">
-                        <div>
-                            <div>
-                                <p>Stanley Valdez</p>
-                                <p>Founder and Stylist</p>
-                            </div>
-                        </div>
-
-                        <p>Specializes in cutting hair.</p>
-                    </div>
-                </section>
-
-                {/* Saved */}
-                <section>
-                    <h2>Saved Services</h2>
-                    <p>Your favorites</p>
-
-                    <div className="card">
-                        <div>
-                            <h3>Signature Cut</h3>
-                            <span>50 mins</span>
-                        </div>
-                        <p>Have our stylists give you the signature Stanley cut.</p>
-                        <a href="#" className="btn-outline">Book</a>
-                    </div>
-
-                    <div className="card">
-                        <div>
-                            <h3>Cut and Color</h3>
-                            <span>1-2 hours</span>
-                        </div>
-                        <p>Our professional stylists will provide the signature cut, then color to the client's liking!</p>
-                        <a href="#" className="btn-outline">Book</a>
-                    </div>
-                </section>
-            </aside>
         </main>
 
 
@@ -173,4 +113,4 @@ function ClientDashboard() {
     )
 }
 
-export default ClientDashboard;
+export default StylistDashboard;

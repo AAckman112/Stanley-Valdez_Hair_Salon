@@ -1,51 +1,48 @@
-import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import './StylistDashboard.css'
+import { useNavigate, Navigate } from 'react-router-dom'
+import UserManagement from '../components/UserManagement.jsx'
+import Navbar from '../components/Navbar.jsx'
+import './AdminDashboard.css'
 
-function StylistDashboard() {
-    const navigate = useNavigate();
-
-    //clears the stored credentials and sends the user back to the login page
-    function logout() {
-        localStorage.removeItem('authToken');
-        localStorage.removeItem('userRole');
-        sessionStorage.removeItem('authToken');
-        sessionStorage.removeItem('userRole');
-        navigate('/', { replace: true });
+// reads the logged in user's info (username, role) out of the saved login token
+function getTokenInfo() {
+    const token = localStorage.getItem('authToken');
+    if (!token) return null;
+    try {
+        // a token is three parts joined by dots; the middle part holds the data
+        const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+        return JSON.parse(atob(payload));
+    } catch {
+        return null;
     }
+}
 
-    return(
-    <body>
+function AdminDashboard() {
+    const tokenInfo = getTokenInfo();
 
-        <header>
-            <strong>Stanley Valdez Salon</strong>
+    // anyone who isn't a logged in admin is sent back to the login page
+    if (!tokenInfo || tokenInfo.role !== 'admin') return <Navigate to="/" replace />;
 
-            <nav>
-                <a href="#" className="active">Overview</a>
-                <a href="#">Appointments</a>
-                <a href="#">Gallery</a>
-                <a href="#">Clients</a>
-            </nav>
-
-            <div>
-                <span>User Name</span>
-                <a href="#" className="btn-light">Settings</a>
-                <button id="logoutBtn" className="btn-light" onClick={logout}>Logout</button>
-            </div>
-        </header>
-
-
+    return (
+    <>
+        <Navbar />
         <main>
-
-            {/* L Col */}
             <div>
 
-                <h1>Welcome back, Stylist</h1>
+                <h1>Welcome back, Admin</h1>
                 <p>View details, manage appointments, or adjust your preferences.</p>
 
-                {/* Appointment card */}
+                {/* User CRUD: the admin can add, edit and delete users*/}
+                <section id="users">
+                    <UserManagement currentUsername={tokenInfo.username} />
+                </section>
+
+                {/* Appointment card (placeholder until Epic 4)
+                Will be changing this into an appointment CRUD 
+                card? Basically changing it to a similar structure 
+                as the user CRUD but to edit, cancel, or add appointments. */}
                 <section className="appointment-card">
                     <div>
+                        <span>Up Next: </span>
                         <span>Status</span>
                         <span>Reservation #</span>
                     </div>
@@ -58,6 +55,7 @@ function StylistDashboard() {
                     </div>
 
                     <div className="appointment-stylist">
+                        <p>Stylist Name</p>
                         <p>Client Name</p>
                         <p>Client Contact</p>
                         <p>Client Preferences</p>
@@ -69,16 +67,17 @@ function StylistDashboard() {
                     </div>
                 </section>
 
-                {/* History */}
+                {/* History (placeholder until Epic 4) */}
                 <section>
                     <h2>History</h2>
-                    <p>Your past appointments.</p>
+                    <p>Appointments Completed in the last 24 hours: </p>
 
                     <table>
                         <thead>
                             <tr>
                                 <th>Date &amp; Time</th>
                                 <th>Services</th>
+                                <th>Stylist</th>
                                 <th>Client</th>
                                 <th>Action</th>
                             </tr>
@@ -87,18 +86,21 @@ function StylistDashboard() {
                             <tr>
                                 <td>Date</td>
                                 <td>Service</td>
+                                <td>Stylist</td>
                                 <td>Client</td>
                                 <td><a href="#">Rebook</a></td>
                             </tr>
                             <tr>
                                 <td>Date</td>
                                 <td>Service</td>
+                                <td>Stylist</td>
                                 <td>Client</td>
                                 <td><a href="#">Rebook</a></td>
                             </tr>
                             <tr>
                                 <td>Date</td>
                                 <td>Services</td>
+                                <td>Stylist</td>
                                 <td>Client</td>
                                 <td><a href="#">Rebook</a></td>
                             </tr>
@@ -116,12 +118,12 @@ function StylistDashboard() {
                 <a href="#">Overview</a>
                 <a href="#">Appointments</a>
                 <a href="#">Careers</a>
-                <a href="#">Sign Out</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); logout(); }}>Sign Out</a>
             </nav>
         </footer>
 
-    </body>
+    </>
     )
 }
 
-export default StylistDashboard;
+export default AdminDashboard;
