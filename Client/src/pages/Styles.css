@@ -129,3 +129,90 @@ th, td {
   margin: 0;
   font-size: 1.1rem;
 }
+
+/* forms (login + booking) */
+.form-card {
+  background-color: white;
+  border-top: 4px solid rosybrown;
+  padding: 30px;
+  max-width: 420px;
+}
+
+.form-card h1 {
+  margin-top: 0;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.field input, .field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid lightgray;
+  font-family: inherit;
+  font-size: 1rem;
+  background-color: white;
+}
+
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: rosybrown;
+}
+
+.password-row {
+  display: flex;
+  gap: 8px;
+}
+
+.form-card button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.form-card button[type="submit"] {
+  width: 100%;
+}
+
+.form-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-message {
+  min-height: 1.2em;
+}
+
+.form-message.error {
+  color: #b42318;
+}
+
+.form-message.success {
+  color: #2e6b3a;
+}
+
+/* quote box beside the login/booking forms */
+.quote-card {
+  background-color: rosybrown;
+  color: white;
+  padding: 20px;
+}
+
+.quote-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.quote-card p {
+  font-style: italic;
+  font-size: 1.4rem;
+}

@@ -39,7 +39,7 @@ function Navbar() {
             </nav>
 
             <div>
-                <a href="#" className="btn-primary">Book Appointment</a>
+                <a href="#" className="btn-primary" onClick={(e) => { e.preventDefault(); navigate('/book'); }}>Book Appointment</a>
                 <button id="logoutBtn" className="btn-light" onClick={logout}>Logout</button>
             </div>
         </header>

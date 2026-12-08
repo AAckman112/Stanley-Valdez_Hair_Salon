@@ -111,7 +111,8 @@
     text-underline-offset: 2px;
   }
   .field { position: relative; margin-bottom: 22px; }
-  input[type=email], input[type=password], input[type=text] {
+  input[type=email], input[type=password], input[type=text],
+  .field input[type=date], .field input[type=time], .field select {
     width: 100%;
     height: 46px;
     padding: 0 16px;
@@ -125,6 +126,11 @@
     transition: border-color .2s, box-shadow .2s;
   }
   input::placeholder { color: #9a948d; }
+  .field select:focus { border-color: var(--brown); box-shadow: 0 0 0 3px rgba(92,68,53,.12); }
+  #booking-message { margin-bottom: 14px; font-size: 13px; }
+  #booking-message.error { color: #b42318; }
+  #booking-message.success { color: #2e6b3a; }
+  .submit:disabled { opacity: .6; cursor: not-allowed; }
   input:focus { border-color: var(--brown); box-shadow: 0 0 0 3px rgba(92,68,53,.12); }
   .eye {
     position: absolute;
