@@ -30,13 +30,11 @@ function AdminDashboard() {
             <div>
 
                 <h1>Welcome back, Admin</h1>
-                <p>View details, manage appointments, or adjust your preferences.</p>
 
                 {/* User CRUD: the admin can add, edit and delete users*/}
                 <section id="users">
                     <UserManagement currentUsername={tokenInfo.username} />
                 </section>
-
 
             </div>
 
