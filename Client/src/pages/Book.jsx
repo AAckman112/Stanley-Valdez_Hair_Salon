@@ -45,9 +45,16 @@ function today() {
 
 function Book() {
     const tokenInfo = getTokenInfo();
+    // admins and stylists book on behalf of a client, so they also pick who the appointment is for
+    const role = (tokenInfo?.role || '').toLowerCase();
+    const picksClient = role === 'admin' || role === 'stylist';
+    // stylists usually book into their own chair, so they start out picked as the stylist
+    const defaultStylistId = role === 'stylist' && tokenInfo ? String(tokenInfo.userId) : '';
 
     const [stylists, setStylists] = useState([]);
-    const [stylistId, setStylistId] = useState('');
+    const [clients, setClients] = useState([]);
+    const [stylistId, setStylistId] = useState(defaultStylistId);
+    const [clientId, setClientId] = useState('');
     const [date, setDate] = useState('');
     const [startTime, setStartTime] = useState('');
     const [duration, setDuration] = useState(60);
@@ -72,14 +79,20 @@ function Book() {
         return data;
     }
 
-    // loads the list of stylists for the dropdown when the page opens
+    // loads the stylists (and, for admins, the clients) for the dropdowns when the page opens
     useEffect(() => {
         if (!tokenInfo) return;
+        const withRole = (users, role) => users.filter((u) => (u.role || '').toLowerCase() === role);
         api('/api/users')
-            .then((users) => setStylists(users.filter((u) => (u.role || '').toLowerCase() === 'stylist')))
+            .then((users) => {
+                setStylists(withRole(users, 'stylist'));
+                setClients(withRole(users, 'client'));
+            })
             .catch(() => {
                 setIsError(true);
-                setMessage('Could not load the list of stylists. Please refresh the page.');
+                setMessage(picksClient
+                    ? 'Could not load the lists of stylists and clients. Please refresh the page.'
+                    : 'Could not load the list of stylists. Please refresh the page.');
             });
     }, []);
 
@@ -90,6 +103,12 @@ function Book() {
         e.preventDefault();
         setMessage('');
         setIsError(false);
+
+        if (picksClient && !clientId) {
+            setIsError(true);
+            setMessage('Please choose the client this appointment is for.');
+            return;
+        }
 
         if (!stylistId || !date || !startTime) {
             setIsError(true);
@@ -112,15 +131,23 @@ function Book() {
                     date,
                     startTime,
                     endTime,
-                    clientId: tokenInfo.userId,
+                    // admins and stylists book for the client they picked; clients book for themselves
+                    clientId: picksClient ? Number(clientId) : tokenInfo.userId,
                     stylistId: Number(stylistId),
                 }),
             });
 
             const stylist = stylists.find((s) => s.id === Number(stylistId));
             const stylistName = stylist ? `${stylist.firstName || stylist.username}` : 'your stylist';
-            setMessage(`You're booked with ${stylistName} on ${date} from ${startTime} to ${endTime}.`);
-            setStylistId('');
+            if (picksClient) {
+                const client = clients.find((c) => c.id === Number(clientId));
+                const clientName = client ? `${client.firstName || client.username}` : 'The client';
+                setMessage(`${clientName} is booked with ${stylistName} on ${date} from ${startTime} to ${endTime}.`);
+            } else {
+                setMessage(`You're booked with ${stylistName} on ${date} from ${startTime} to ${endTime}.`);
+            }
+            setClientId('');
+            setStylistId(defaultStylistId);
             setDate('');
             setStartTime('');
             setDuration(60);
@@ -143,6 +170,20 @@ function Book() {
                 <form className="form-card" id="booking-form" onSubmit={handleSubmit}>
                     <h1>Book an appointment</h1>
                     <p>Pick your stylist, a day and a time, and we'll save your chair.</p>
+
+                    {picksClient && (
+                        <div className="field">
+                            <label htmlFor="client">Client</label>
+                            <select id="client" value={clientId} onChange={(e) => setClientId(e.target.value)}>
+                                <option value="">Choose a client</option>
+                                {clients.map((c) => (
+                                    <option key={c.id} value={c.id}>
+                                        {[c.firstName, c.lastName].filter(Boolean).join(' ') || c.username}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                    )}
 
                     <div className="field">
                         <label htmlFor="stylist">Stylist</label>
@@ -190,14 +231,6 @@ function Book() {
                 </div>
             </aside>
         </main>
-
-        <footer>
-            <p>&copy; 2026 Stanley Valdez Salon.</p>
-            <nav>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Use</a>
-            </nav>
-        </footer>
     </>
     );
 }

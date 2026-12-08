@@ -35,6 +35,7 @@ function AdminDashboard() {
                 <section id="users">
                     <UserManagement currentUsername={tokenInfo.username} />
                 </section>
+
             </div>
 
             {/* R Col: salon photo */}
