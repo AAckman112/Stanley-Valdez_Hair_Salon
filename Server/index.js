@@ -30,6 +30,7 @@ app.use(cors());
 //all authentication routes will have the form /api/auth/...
 app.use("/api/auth", authRoutes);
 app.use("/api/users", require("./routes/userRoutes"));
+app.use("/api/appointments", require("./routes/appointmentRoutes"));
 
 //connects to the mongo database using the MONGO_URI
 mongoose.connect(MONGO_URI)
@@ -41,7 +42,7 @@ mongoose.connect(MONGO_URI)
         process.exit(1);
     })
 
-
+    //this is a test route to make sure the server is running
     app.get('/api/data', (req, res) => {
         res.json({ message: "Hello from the Express server!" });
     });
@@ -61,3 +62,4 @@ app.use((req,res) => {
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
+

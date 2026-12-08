@@ -35,8 +35,6 @@ function Navbar() {
             </nav>
 
             <div>
-                <span>User Name</span>
-                <a href="#" className="btn-light">Settings</a>
                 <a href="#" className="btn-primary">Book Appointment</a>
                 <button id="logoutBtn" className="btn-light" onClick={logout}>Logout</button>
             </div>

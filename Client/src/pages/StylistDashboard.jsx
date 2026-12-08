@@ -4,7 +4,7 @@ import './Styles.css'
 function StylistDashboard() {
     return(
     <body>
-        <Navbar />    
+        <Navbar />
         <main>
 
             {/* L Col */}

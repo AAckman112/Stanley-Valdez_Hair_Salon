@@ -14,10 +14,7 @@ const userSchema = new Schema({
     role: String,
     lastLogin: Date,
     lastPasswordChange: Date
-    /*add in:
-        HairType: String
-        After epic2 
-    */
+    
 });
 //exports the model so it can be used in other files later on
 module.exports = mongoose.model('User', userSchema);
