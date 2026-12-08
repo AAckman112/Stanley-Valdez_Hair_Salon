@@ -22,6 +22,10 @@ function Navbar() {
         navigate('/dashboard');
     }
 
+    function switchToGallery(){
+        navigate('/gallery');
+    }
+
     return (
     <>
            <header>
@@ -30,7 +34,7 @@ function Navbar() {
             <nav>
                 <a href="#">Overview</a>
                 <a href="#" className="active" onClick={switchToAppointments}>Appointments</a>
-                <a href="#">Gallery</a>
+                <a href="#" onClick={switchToGallery}>Gallery</a>
                 <a href="#">Stylists</a>
             </nav>
 

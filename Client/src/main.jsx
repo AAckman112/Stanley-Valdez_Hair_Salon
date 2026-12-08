@@ -6,6 +6,7 @@ import AdminDashboard from './pages/AdminDashboard.jsx'
 import StylistDashboard from './pages/StylistDashboard.jsx'
 import ClientDashboard from './pages/ClientDashboard.jsx'
 import Appointments from './pages/Appointments.jsx'
+import Gallery from './pages/Gallery.jsx'
 
 function Root() {
   return (
@@ -16,6 +17,7 @@ function Root() {
         <Route path="/stylist" element={<StylistDashboard />} />
         <Route path="/client" element={<ClientDashboard />} />
         <Route path="/appointments" element={<Appointments />}/>
+        <Route path="/gallery" element={<Gallery />}/>
       </Routes>
     </BrowserRouter>
   );
