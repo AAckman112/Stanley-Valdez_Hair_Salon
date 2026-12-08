@@ -1,7 +1,5 @@
-import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
-import './ClientDashboard.css'
+import './Styles.css'
 
 function ClientDashboard() {
     return(

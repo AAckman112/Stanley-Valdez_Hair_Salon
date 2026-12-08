@@ -58,10 +58,6 @@ function Login() {
         <section class="left">
             <header>
                 <a class="brand" href="#">Stanley Valdez<small>ATELIER</small></a>
-                <a class="back" href="#">
-                    <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 6H1.5M5.5 2 1.5 6l4 4"/></svg>
-                    Back to site
-                </a>
             </header>
             
             <main>
@@ -84,15 +80,8 @@ function Login() {
                         </button>
                     </div>
 
-                    <label class="remember">
-                        <input type="checkbox" checked />
-                        <span class="box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.5 2.5 2.5 4.5-5.5"/></svg></span>
-                        Remember me on this device
-                    </label>
-
                     <p id="login-message" role="status">{message}</p>
                     <button class="submit" type="submit">Sign in to Atelier</button>
-                    <p class="signup">First time visiting? <a href="#">Create an account</a></p>
                 </form>
             </main>
             
