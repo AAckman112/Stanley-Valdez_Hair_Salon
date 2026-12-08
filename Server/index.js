@@ -6,6 +6,8 @@ const path = require("path");
 const express = require("express");
 //importing the authentication routes from the authRoutes.js file
 const authRoutes = require("./routes/authRoutes");
+//importing the cors package to allow react to acces the backend
+const cors = require("cors");
 
 //dotenv allows for the use of environment variables in the .env file
 require("dotenv").config({ path: path.resolve(__dirname, "../.env") });
@@ -19,14 +21,16 @@ const MONGO_URI = process.env.MONGO_URI;
 
 //turns on the express server; makes the connection
 app.use(express.json());
+app.use(cors());
 
 //says that all the html files will be in this folder
 //when getting to react this will be commented out
-app.use(express.static(path.join(__dirname, "../Client/public")));
+//app.use(express.static(path.join(__dirname, "../Client/public")));
 
 //all authentication routes will have the form /api/auth/...
 app.use("/api/auth", authRoutes);
 app.use("/api/users", require("./routes/userRoutes"));
+app.use("/api/appointments", require("./routes/appointmentRoutes"));
 
 //connects to the mongo database using the MONGO_URI
 mongoose.connect(MONGO_URI)
@@ -37,6 +41,11 @@ mongoose.connect(MONGO_URI)
         console.log("Could not connect to MongoDB", error);
         process.exit(1);
     })
+
+    //this is a test route to make sure the server is running
+    app.get('/api/data', (req, res) => {
+        res.json({ message: "Hello from the Express server!" });
+    });
 
 //telling the router to get user starting req/res 
 app.get("/", (req, res) => {
@@ -53,3 +62,4 @@ app.use((req,res) => {
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
+
