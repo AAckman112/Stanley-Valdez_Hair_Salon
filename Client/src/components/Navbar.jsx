@@ -1,10 +1,16 @@
-import { useNavigate, Navigate } from 'react-router-dom'
-import UserManagement from './UserManagement.jsx'
+import { useNavigate, useLocation } from 'react-router-dom'
 import './Navbar.css'
 
 
 function Navbar() {
     const navigate = useNavigate();
+    const { pathname } = useLocation();
+
+    // returns "active" for the link that matches the page we're on, so only it gets underlined
+    // (Overview is active on any of the three dashboards)
+    function activeFor(...paths) {
+        return paths.includes(pathname) ? 'active' : undefined;
+    }
 
     function logout() {
         localStorage.removeItem('authToken');
@@ -18,8 +24,13 @@ function Navbar() {
         navigate('/appointments');
     }
 
-    function switchToDashboard(){
-        navigate('/dashboard');
+    // sends the user to the dashboard that matches their role (saved at login);
+    // anyone without a recognized role goes back to the login page
+    function switchToDashboard(e){
+        e.preventDefault();
+        const role = (localStorage.getItem('userRole') || sessionStorage.getItem('userRole') || '').toLowerCase();
+        const dashboards = { admin: '/admin', stylist: '/stylist', client: '/client' };
+        navigate(dashboards[role] || '/');
     }
 
     function switchToGallery(){
@@ -32,9 +43,9 @@ function Navbar() {
             <strong>Stanley Valdez Salon</strong>
 
             <nav>
-                <a href="#">Overview</a>
-                <a href="#" className="active" onClick={switchToAppointments}>Appointments</a>
-                <a href="#" onClick={switchToGallery}>Gallery</a>
+                <a href="#" className={activeFor('/admin', '/stylist', '/client')} onClick={switchToDashboard}>Overview</a>
+                <a href="#" className={activeFor('/appointments')} onClick={switchToAppointments}>Appointments</a>
+                <a href="#" className={activeFor('/gallery')} onClick={switchToGallery}>Gallery</a>
                 <a href="#">Stylists</a>
             </nav>
 
