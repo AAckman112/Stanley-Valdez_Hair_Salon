@@ -106,3 +106,26 @@ th, td {
   padding: 15px;
   margin-bottom: 15px;
 }
+/* gallery: image on the left, text on the right, in a highlighted box */
+.gallery-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #d69bde;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.gallery-item img {
+  width: 250px;
+  height: auto;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.gallery-item p {
+  margin: 0;
+  font-size: 1.1rem;
+}
