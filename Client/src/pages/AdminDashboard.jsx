@@ -1,7 +1,7 @@
 import { useNavigate, Navigate } from 'react-router-dom'
 import UserManagement from '../components/UserManagement.jsx'
 import Navbar from '../components/Navbar.jsx'
-import './AdminDashboard.css'
+import './Styles.css'
 
 // reads the logged in user's info (username, role) out of the saved login token
 function getTokenInfo() {
