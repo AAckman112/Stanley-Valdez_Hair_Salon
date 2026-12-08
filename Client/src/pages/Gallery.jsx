@@ -1,5 +1,4 @@
 import { useNavigate, Navigate } from 'react-router-dom'
-import './Appointments.css'
 import Navbar from '../components/Navbar.jsx'
 import front from '../assets/front.jpg'
 
