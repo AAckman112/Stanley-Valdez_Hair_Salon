@@ -1,29 +1,12 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import './StylistDashboard.css'
+import Navbar from '../components/Navbar'
 
 function StylistDashboard() {
     return(
     <body>
         <Navbar />
-        <header>
-            <strong>Stanley Valdez Salon</strong>
-
-            <nav>
-                <a href="#" className="active">Overview</a>
-                <a href="#">Appointments</a>
-                <a href="#">Gallery</a>
-                <a href="#">Clients</a>
-            </nav>
-
-            <div>
-                <span>User Name</span>
-                <a href="#" className="btn-light">Settings</a>
-                <button id="logoutBtn" className="btn-light" onClick={logout}>Logout</button>
-            </div>
-        </header>
-
-
         <main>
 
             {/* L Col */}
