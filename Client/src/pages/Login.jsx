@@ -95,14 +95,6 @@ function Login() {
                 </div>
             </aside>
         </main>
-
-        <footer>
-            <p>&copy; 2026 Stanley Valdez Salon.</p>
-            <nav>
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Use</a>
-            </nav>
-        </footer>
     </>
     );
 }
