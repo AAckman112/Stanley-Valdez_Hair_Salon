@@ -216,3 +216,11 @@ th, td {
   font-style: italic;
   font-size: 1.4rem;
 }
+
+/* photo in the right column of the dashboards */
+.side-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}

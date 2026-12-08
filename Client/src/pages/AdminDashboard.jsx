@@ -1,6 +1,7 @@
 import { useNavigate, Navigate } from 'react-router-dom'
 import UserManagement from '../components/UserManagement.jsx'
 import Navbar from '../components/Navbar.jsx'
+import stanPhoto from '../assets/Stan_Trunk.png'
 import './Styles.css'
 
 // reads the logged in user's info (username, role) out of the saved login token
@@ -109,19 +110,12 @@ function AdminDashboard() {
                 </section>
 
             </div>
+
+            {/* R Col: salon photo */}
+            <aside className="side-photo">
+                <img src={stanPhoto} alt="Stanley Valdez" />
+            </aside>
         </main>
-
-
-        <footer>
-            <p>&copy; 2026 Stanley Valdez Salon.</p>
-            <nav>
-                <a href="#">Overview</a>
-                <a href="#">Appointments</a>
-                <a href="#">Careers</a>
-                <a href="#" onClick={(e) => { e.preventDefault(); logout(); }}>Sign Out</a>
-            </nav>
-        </footer>
-
     </>
     )
 }
