@@ -17,7 +17,7 @@ function Stylists() {
 
                 <section className="Stylist-item">
                     <img src={Andy} alt="Andy" className="Stylist-img" />
-                    <p>We picked Andy off the street after finding him digging through our dumpster. He has been a okay addition to our team. He is on his last strike and he's out.</p>
+                    <p>We picked Andy off the street after finding him digging through our dumpster. He has been a okay addition to our team but he is on his last strike. One more warning and he's out.</p>
                 </section>
 
                 <section className="Stylist-item">
