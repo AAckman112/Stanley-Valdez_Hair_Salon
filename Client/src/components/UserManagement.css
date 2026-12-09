@@ -5,7 +5,7 @@ also, this is just a simple css file, once every page is finalized/styled, ill e
   padding: 10px 15px;
   margin: 15px 0;
   background-color: white;
-  border-left: 3px solid rosybrown;
+  border-left: 3px solid #d767e6;
 }
 
 .um-form {
@@ -38,7 +38,7 @@ also, this is just a simple css file, once every page is finalized/styled, ill e
   padding: 9px 14px;
   margin-right: 6px;
   border: 1px solid;
-  background-color: rosybrown;
+  background-color: #d767e6;
   color: white;
   font: inherit;
   font-size: 14px;
@@ -51,8 +51,8 @@ also, this is just a simple css file, once every page is finalized/styled, ill e
 }
 
 .um-btn-danger {
-  background-color: #a14a4a;
-  border-color: #a14a4a;
+  background-color: #d767e6;
+  border-color: #d767e6;
 }
 
 .um-btn:disabled {
@@ -62,7 +62,7 @@ also, this is just a simple css file, once every page is finalized/styled, ill e
 
 /* the pink box */
 .um-box {
-  background-color: rosybrown;
+  background-color: #d767e6;
   color: white;
   padding: 20px;
   margin-bottom: 20px;
