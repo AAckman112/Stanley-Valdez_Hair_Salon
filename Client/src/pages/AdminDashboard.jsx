@@ -1,4 +1,4 @@
-import { useNavigate, Navigate } from 'react-router-dom'
+import { useNavigate, Navigate, Link } from 'react-router-dom'
 import UserManagement from '../components/UserManagement.jsx'
 import Navbar from '../components/Navbar.jsx'
 import stanPhoto from '../assets/Stan_Trunk.png'
@@ -30,18 +30,23 @@ function AdminDashboard() {
             <div>
 
                 <h1>Welcome back, Admin</h1>
-                <p>View details, manage appointments, or adjust your preferences.</p>
 
                 {/* User CRUD: the admin can add, edit and delete users*/}
                 <section id="users">
                     <UserManagement currentUsername={tokenInfo.username} />
                 </section>
 
-
             </div>
 
             {/* R Col: salon photo */}
             <aside className="side-photo">
+                {/* account settings */}
+                <section className="card">
+                    <h2>Account</h2>
+                    <p>Keep your account secure by updating your password.</p>
+                    <Link to="/change-password" className="btn-primary">Change password</Link>
+                </section>
+
                 <img src={stanPhoto} alt="Stanley Valdez" />
             </aside>
         </main>
