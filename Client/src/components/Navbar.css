@@ -41,6 +41,7 @@ header div {
 /* buttons */
 .btn-primary, .btn-light, .btn-text, .btn-outline {
   padding: 10px;
+  border: 1px solid;
 }
 
 .btn-primary {
