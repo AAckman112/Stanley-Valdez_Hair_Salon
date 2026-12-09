@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
-import { getTokenInfo, loadAppointments, upcomingOnly, formatDate, formatTime, nameOf as lookupName } from '../utils/appointments.js'
+import { api, getTokenInfo, loadAppointments, upcomingOnly, formatDate, formatTime, nameOf as lookupName } from '../utils/appointments.js'
 import './Styles.css'
 
 // page text for each role
@@ -42,8 +42,6 @@ function Appointments() {
     // stylists don't need a stylist column and clients don't need a client column
     const showStylist = role !== 'stylist';
     const showClient = role !== 'client';
-<<<<<<< Updated upstream
-=======
     
     //only admin and stylists can manage appointments (cancel, reschedule, etc.)
     const canManage = role === 'admin' || role === 'stylist';
@@ -70,7 +68,6 @@ function Appointments() {
     function cancel(a) {
         if (window.confirm('Cancel this appointment?')) send('DELETE', a);
     }
->>>>>>> Stashed changes
 
     // only appointments that haven't started yet, soonest first
     const upcoming = upcomingOnly(appointments);
@@ -104,6 +101,7 @@ function Appointments() {
                                 <th>Time</th>
                                 {showStylist && <th>Stylist</th>}
                                 {showClient && <th>Client</th>}
+                                {canManage && <th>Actions</th>}
                             </tr>
                         </thead>
                         <tbody>
@@ -114,6 +112,12 @@ function Appointments() {
                                     <td>{formatTime(a.startTime)} – {formatTime(a.endTime)}</td>
                                     {showStylist && <td>{nameOf(a.stylistId)}</td>}
                                     {showClient && <td>{nameOf(a.clientId)}</td>}
+                                    {canManage && (
+                                    <td>
+                                            <button className="btn-outline" onClick={() => edit(a)}>Edit</button>
+                                            <button className="btn-outline" onClick={() => cancel(a)}>Cancel</button>
+                                        </td>
+                                    )}
                                 </tr>
                             ))}
                         </tbody>
@@ -124,5 +128,6 @@ function Appointments() {
     </>
     )
 }
+
 
 export default Appointments;

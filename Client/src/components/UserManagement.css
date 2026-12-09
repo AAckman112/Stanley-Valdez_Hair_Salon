@@ -37,7 +37,7 @@ also, this is just a simple css file, once every page is finalized/styled, ill e
 .um-btn {
   padding: 9px 14px;
   margin-right: 6px;
-  border: 1px solid rosybrown;
+  border: 1px solid;
   background-color: rosybrown;
   color: white;
   font: inherit;
@@ -68,7 +68,7 @@ also, this is just a simple css file, once every page is finalized/styled, ill e
   margin-bottom: 20px;
 }
 
-/* re-add dark text since i just changed the pink box >:| */
+/* re-add dark text since i just changed the pink box */
 .um-box table,
 .um-box .um-form,
 .um-box .um-message {
