@@ -25,7 +25,7 @@ header, footer {
 }
 
 header {
-  background-color: white;
+  background-color: #d767e6;
 }
 
 header div {
@@ -45,8 +45,8 @@ header div {
 }
 
 .btn-primary {
-  background-color: rosybrown;
-  color: white;
+  background-color: white;
+  color: black;
 }
 
 .btn-light {
@@ -58,7 +58,7 @@ header div {
 }
 
 .btn-outline {
-  border: 1px solid rosybrown;
+  border: 1px solid #d767e6;
 }
 
 /* page */
@@ -78,7 +78,7 @@ aside {
 
 /* appointment box */
 .appointment-card {
-  background-color: rosybrown;
+  background-color: #d767e6;
   color: white;
   padding: 20px;
 }

@@ -1,6 +1,6 @@
 body {
   font-family: Georgia, serif;
-  background-color: #f9f7f3;
+  background-color: white;
   margin: 0;
 }
 
@@ -44,7 +44,7 @@ header div {
 }
 
 .btn-primary {
-  background-color: rosybrown;
+  background-color: #d767e6;
   color: white;
 }
 
@@ -77,7 +77,7 @@ aside {
 
 /* appointment box */
 .appointment-card {
-  background-color: rosybrown;
+  background-color: #d767e6;
   color: white;
   padding: 20px;
 }
@@ -111,7 +111,7 @@ th, td {
   display: flex;
   align-items: center;
   gap: 20px;
-  background-color: #d69bde;
+  background-color: #d767e6;
   border-radius: 8px;
   padding: 20px;
   margin-bottom: 20px;
@@ -129,11 +129,37 @@ th, td {
   margin: 0;
   font-size: 1.1rem;
 }
+/* Stylists: image on the left, text on the right, in a highlighted box */
+.Stylist-item {
+ display: flex;
+  align-items: center;
+  gap: 20px;
+  background-color: #d767e6;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.Stylist-list {
+  
+  list-style-type: hebrew;
+}
+.Stylist-item img {
+  width: 250px;
+  height: auto;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.Stylist-item p {
+  margin: 0;
+  font-size: 1.1rem;
+}
 
 /* forms (login + booking) */
 .form-card {
   background-color: white;
-  border-top: 4px solid rosybrown;
+  border-top: 4px solid #d767e6;
   padding: 30px;
   max-width: 420px;
 }
@@ -155,7 +181,7 @@ th, td {
   width: 100%;
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid lightgray;
+  border: 1px solid #d767e6;
   font-family: inherit;
   font-size: 1rem;
   background-color: white;
@@ -163,7 +189,7 @@ th, td {
 
 .field input:focus, .field select:focus {
   outline: none;
-  border-color: rosybrown;
+  border-color: #d767e6;
 }
 
 .password-row {
@@ -201,7 +227,7 @@ th, td {
 
 /* quote box beside the login/booking forms */
 .quote-card {
-  background-color: rosybrown;
+  background-color: #d767e6;
   color: white;
   padding: 20px;
 }

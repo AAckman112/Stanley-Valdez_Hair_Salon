@@ -59,8 +59,8 @@ function Appointments() {
     //edit asks for date and times
     function edit(a) {
         const date = prompt('New date (YYYY-MM-DD):', String(a.date).slice(0, 10));
-        const startTime = prompt('New start time (HH:MM):', a.startTime);
-        const endTime = prompt('New end time (HH:MM):', a.endTime);
+        const startTime = prompt('New start time:', a.startTime);
+        const endTime = prompt('New end time:', a.endTime);
         if (!date || !startTime || !endTime) return;
         send('PUT', a, { date, startTime, endTime, clientId: a.clientId, stylistId: a.stylistId });
     }

@@ -37,6 +37,10 @@ function Navbar() {
         navigate('/gallery');
     }
 
+    function switchToStylists(){
+        navigate('/stylists');
+    }
+
     return (
     <>
            <header>
@@ -46,7 +50,7 @@ function Navbar() {
                 <a href="#" className={activeFor('/admin', '/stylist', '/client')} onClick={switchToDashboard}>Overview</a>
                 <a href="#" className={activeFor('/appointments')} onClick={switchToAppointments}>Appointments</a>
                 <a href="#" className={activeFor('/gallery')} onClick={switchToGallery}>Gallery</a>
-                <a href="#">Stylists</a>
+                <a href="#" className={activeFor('/stylists')} onClick={switchToStylists}>Stylists</a>
             </nav>
 
             <div>
