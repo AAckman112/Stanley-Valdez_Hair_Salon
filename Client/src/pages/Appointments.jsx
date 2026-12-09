@@ -42,6 +42,35 @@ function Appointments() {
     // stylists don't need a stylist column and clients don't need a client column
     const showStylist = role !== 'stylist';
     const showClient = role !== 'client';
+<<<<<<< Updated upstream
+=======
+    
+    //only admin and stylists can manage appointments (cancel, reschedule, etc.)
+    const canManage = role === 'admin' || role === 'stylist';
+
+    //sends PUT or DELETE for an appointment, then reloads the page
+    async function send(method, a, body) {
+        try {
+            await api(`/api/appointments/${a.id}`, { method, body: body && JSON.stringify(body) });
+            window.location.reload();
+        } catch (err) {
+            alert(err.message);
+        }
+    }
+
+    //edit asks for date and times
+    function edit(a) {
+        const date = prompt('New date (YYYY-MM-DD):', String(a.date).slice(0, 10));
+        const startTime = prompt('New start time:', a.startTime);
+        const endTime = prompt('New end time:', a.endTime);
+        if (!date || !startTime || !endTime) return;
+        send('PUT', a, { date, startTime, endTime, clientId: a.clientId, stylistId: a.stylistId });
+    }
+    //cancel will ask for confirmation
+    function cancel(a) {
+        if (window.confirm('Cancel this appointment?')) send('DELETE', a);
+    }
+>>>>>>> Stashed changes
 
     // only appointments that haven't started yet, soonest first
     const upcoming = upcomingOnly(appointments);
