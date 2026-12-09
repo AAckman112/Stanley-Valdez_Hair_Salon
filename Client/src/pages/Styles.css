@@ -224,3 +224,17 @@ th, td {
   border-radius: 8px;
   object-fit: cover;
 }
+
+/* account box above the dashboard photo */
+.side-photo .card {
+  border-top: 4px solid rosybrown;
+}
+
+.side-photo .card h2 {
+  margin-top: 0;
+}
+
+.side-photo .card .btn-primary {
+  display: inline-block;
+  margin: 0;
+}

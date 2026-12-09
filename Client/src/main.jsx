@@ -8,6 +8,7 @@ import ClientDashboard from './pages/ClientDashboard.jsx'
 import Appointments from './pages/Appointments.jsx'
 import Gallery from './pages/Gallery.jsx'
 import Book from './pages/Book.jsx'
+import ChangePassword from './pages/ChangePassword.jsx'
 
 function Root() {
   return (
@@ -20,6 +21,7 @@ function Root() {
         <Route path="/appointments" element={<Appointments />}/>
         <Route path="/gallery" element={<Gallery />}/>
         <Route path="/book" element={<Book />}/>
+        <Route path="/change-password" element={<ChangePassword />}/>
       </Routes>
     </BrowserRouter>
   );
