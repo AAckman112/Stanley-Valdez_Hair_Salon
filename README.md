@@ -33,3 +33,19 @@ CSC 423 _ Fall 2026 _ HairSalon Project
 • As a user, I wish to log in so I must authenticate with my username/password
 
 • As a user I want to be able to see my dashboard upon authenticating so I can view the information that’s important to my role
+
+### API Endpoints
+## Authenticating
+ - POST /api/auth/login - User login
+## Users
+ - GET /api/users - Get all users
+ - GET /api/users/:id - Get specific user
+ - POST /api/users - Create new user
+ - PUT /api/users/:id - Update user 
+ - PUT /api/users/:id/change-password - Change password
+ - DELETE /api/users/:id - Delete user 
+## Appointments
+ - GET /api/appointments/:user - Get appointments for a user
+ - POST /api/appointments - Create new appointment
+ - PUT /api/appointments/:id - Update appointment
+ - DELETE /api/appointments/:id - Delete appointment
